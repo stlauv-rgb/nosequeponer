@@ -1,0 +1,332 @@
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.fondo-personajes {
+    background-image: url('../img/f3.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    transition: background-image 0.5s ease-in-out;
+}
+
+.fondo-poderes {
+    background-image: url('../img/f5.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    transition: background-image 0.5s ease-in-out;
+}
+
+#seleccionar-personaje {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    background-color: transparent;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: none;
+}
+
+#seleccionar-poder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    background-color: transparent;
+    border-radius: 15px;
+    padding: 0;
+    box-shadow: none;
+}
+
+.title {
+    text-indent: -9999px;
+    overflow: hidden;
+    background-image: url('../img/juas1.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 400px;
+    height: 240px;
+    background-color: transparent;
+    margin: 0 auto;
+}
+
+h2 {
+    text-indent: -9999px;
+    overflow: hidden;
+    background-image: url('../img/elipj.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 250px;
+    height: 70px;
+    margin: 0 auto;
+}
+
+#seleccionar-poder h2 {
+    background-image: url('../img/egpw.png');
+    width: 250px;
+    height: 70px;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.card-of-pj {
+    width: 150px;
+    height: 150px;
+    background-color: black;
+    color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 3px solid black;
+    cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.7);
+    transition: all 0.2s ease-in-out;
+}
+
+.card-of-pj:hover {
+    transform: scale(1.03);
+    border-color: yellow;
+}
+
+.coraline-jones { background-image: url('../img/c2.png'); }
+.gato { background-image: url('../img/g2.png'); }
+.wybie-lovat { background-image: url('../img/w2.png'); }
+.otra-madre { background-image: url('../img/m2.png'); }
+.otro-padre { background-image: url('../img/p2.png'); }
+.fantasmas { background-image: url('../img/f2.png'); }
+.bobinsky { background-image: url('../img/b2.png'); }
+.lesbianas { background-image: url('../img/l2.png'); }
+.abuela { background-image: url('../img/a2.png'); }
+
+@keyframes pulse-border {
+    0% { border-color: yellow; box-shadow: 0 0 10px yellow, inset 0 0 10px yellow; }
+    50% { border-color: #FFA500; box-shadow: 0 0 20px #FFA500, inset 0 0 20px #FFA500; }
+    100% { border-color: yellow; box-shadow: 0 0 10px yellow, inset 0 0 10px yellow; }
+}
+
+.selected-coraline-jones, .selected-gato, .selected-wybie-lovat,
+.selected-otra-madre, .selected-otro-padre, .selected-fantasmas,
+.selected-bobinsky, .selected-lesbianas, .selected-abuela {
+    animation: pulse-border 1.5s infinite;
+    transform: scale(1.05);
+    z-index: 10;
+}
+
+.selected-coraline-jones { background-image: url('../img/c1.png') !important; }
+.selected-gato { background-image: url('../img/g1.png') !important; }
+.selected-wybie-lovat { background-image: url('../img/w1.png') !important; }
+.selected-otra-madre { background-image: url('../img/m1.png') !important; }
+.selected-otro-padre { background-image: url('../img/p1.png') !important; }
+.selected-fantasmas { background-image: url('../img/f1.png') !important; }
+.selected-bobinsky { background-image: url('../img/b1.png') !important; }
+.selected-lesbianas { background-image: url('../img/l1.png') !important; }
+.selected-abuela { background-image: url('../img/a1.png') !important; }
+
+input[type="radio"] { display: none; }
+
+#boton-seleccionar,
+#boton-reiniciar {
+    text-indent: -9999px;
+    overflow: hidden;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 200px;
+    height: 60px;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out, filter 0.2s ease-in-out;
+}
+
+#boton-seleccionar:hover,
+#boton-reiniciar:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 10px yellow);
+}
+
+#boton-seleccionar { background-image: url('../img/select.png'); }
+#boton-reiniciar { background-image: url('../img/reset.png'); }
+
+.powers-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 20px;
+    border-radius: 5px;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+#seleccionar-poder button {
+    text-indent: -9999px;
+    overflow: hidden;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    cursor: pointer;
+    width: 180px;
+    height: 35px;
+    box-shadow: none;
+    padding: 0;
+    transition: transform 0.2s ease-in-out, filter 0.2s ease-in-out;
+}
+
+#seleccionar-poder button:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1) drop-shadow(0 0 5px #FA8072);
+}
+
+#boton-curiosidad { background-image: url('../img/curiosidad.png'); }
+#boton-eternoRetorno { background-image: url('../img/eterno.png'); }
+#boton-ingenioMecanico { background-image: url('../img/ingenio.png'); }
+#boton-falsificacion { background-image: url('../img/falsificacion.png'); }
+#boton-artefactoMagico { background-image: url('../img/artefacto.png'); }
+#boton-venganza { background-image: url('../img/venganza.png'); }
+#boton-entrenamiento { background-image: url('../img/entrenamiento.png'); }
+#boton-unidad { background-image: url('../img/unidad.png'); }
+#boton-proteccion { background-image: url('../img/proteccion.png'); }
+
+#seleccionar-poder p {
+    text-align: center;
+    color: white;
+    font-family: monospace;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 2px 2px 5px black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    line-height: 1;
+}
+
+#personaje-jugador,
+#personaje-enemigo {
+    color: #FA8072;
+    text-decoration: none;
+}
+
+.contenedor-vidas {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin: 2px 0;
+    align-items: center;
+}
+
+.icono-vida {
+    font-size: 1.5em;
+    text-shadow: 1px 1px 3px black, 0 0 5px red;
+    transition: transform 0.3s ease-out;
+    vertical-align: middle;
+    display: inline-block;
+    height: 1em;
+    line-height: 1;
+}
+
+#mensajes {
+    color: white;
+    text-align: center;
+    font-family: monospace;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 2px 2px 3px black;
+    min-height: 80px;
+    width: 90%;
+    position: relative;
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+#mensajes p {
+    margin: 5px 0 10px 0;
+    color: white;
+}
+
+#mensajes p span {
+    color: #FA8072;
+}
+
+@keyframes flotar-desvanecer {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50px) scale(1.1);
+    }
+}
+
+.mensaje-dinamico {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #FFD700;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 1);
+    white-space: nowrap;
+    z-index: 1000;
+    text-transform: uppercase;
+    animation: flotar-desvanecer 2s ease-out forwards;
+}
+
+@media (max-width: 768px) {
+    .title {
+        width: 90%;
+        height: auto;
+    }
+
+    h2 {
+        width: 80%;
+        height: auto;
+    }
+
+    .cards-container {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .card-of-pj {
+        width: 250px;
+        height: 250px;
+    }
+
+    .powers-container {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    #seleccionar-poder button {
+        width: 90%;
+        height: 50px;
+    }
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coraline Clickers</title>
+    
+    <link rel="icon" type="image/png" href="./img/boton1.png">
+    
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+    <section id="seleccionar-personaje">
+        <h1 class="title">Coraline Clickers</h1>
+        <h2 class="choose-pj">ELIGE TU PERSONAJE:</h2>
+
+        <div class="cards-container">
+            <label class="card-of-pj coraline-jones" for="Coraline_Jones">Coraline Jones</label>
+            <input type="radio" name="personaje" id="Coraline_Jones"/>
+
+            <label class="card-of-pj gato" for="Gato">Gato</label>
+            <input type="radio" name="personaje" id="Gato"/>
+
+            <label class="card-of-pj wybie-lovat" for="Wybie_Lovat">Wybie Lovat</label>
+            <input type="radio" name="personaje" id="Wybie_Lovat"/>
+
+            <label class="card-of-pj otra-madre" for="La_Otra_Madre">La Otra Madre</label>
+            <input type="radio" name="personaje" id="La_Otra_Madre"/>
+
+            <label class="card-of-pj otro-padre" for="El_Otro_Padre">El Otro Padre</label>
+            <input type="radio" name="personaje" id="El_Otro_Padre"/>
+
+            <label class="card-of-pj fantasmas" for="Los_Fantasmas">Los Fantasmas</label>
+            <input type="radio" name="personaje" id="Los_Fantasmas"/>
+
+            <label class="card-of-pj bobinsky" for="Bobinsky">Bobinsky</label>
+            <input type="radio" name="personaje" id="Bobinsky"/>
+
+            <label class="card-of-pj lesbianas" for="Las_lesbianas">Las lesbianas</label>
+            <input type="radio" name="personaje" id="Las_lesbianas"/>
+
+            <label class="card-of-pj abuela" for="Abuela">Abuela</label>
+            <input type="radio" name="personaje" id="Abuela"/>
+        </div>
+
+        <button id="boton-seleccionar">SELECCIONAR</button>
+    </section>
+
+    <section id="seleccionar-poder">
+        <h1 class="title">Coraline Clickers</h1>
+        <h2 class="choose-pj">Elige tu poder:</h2>
+
+        <p>
+            Tu personaje <span id="personaje-jugador"></span>
+            <div id="contenedor-vidas-jugador" class="contenedor-vidas">
+                <span class="icono-vida" id="vida-jugador-1">❤️</span>
+                <span class="icono-vida" id="vida-jugador-2">❤️</span>
+                <span class="icono-vida" id="vida-jugador-3">❤️</span>
+            </div>
+        </p>
+
+        <p>
+            El personaje <span id="personaje-enemigo"></span> del enemigo
+            <div id="contenedor-vidas-enemigo" class="contenedor-vidas">
+                <span class="icono-vida" id="vida-enemigo-1">💔</span>
+                <span class="icono-vida" id="vida-enemigo-2">💔</span>
+                <span class="icono-vida" id="vida-enemigo-3">💔</span>
+            </div>
+        </p>
+
+        <div class="powers-container">
+            <button id="boton-curiosidad">CURIOSIDAD</button>
+            <button id="boton-eternoRetorno">ETERNO RETORNO</button>
+            <button id="boton-ingenioMecanico">INGENIO MECANICO</button>
+            <button id="boton-falsificacion">FALSIFICACION</button>
+            <button id="boton-artefactoMagico">ARTEFACTO MAGICO</button>
+            <button id="boton-venganza">VENGANZA</button>
+            <button id="boton-entrenamiento">ENTRENAMIENTO</button>
+            <button id="boton-unidad">UNIDAD</button>
+            <button id="boton-proteccion">PROTECCION</button>
+        </div>
+    </section>
+
+    <section id="mensajes"></section>
+
+    <section id="REINICIAR">
+        <button id="boton-reiniciar">REINICIAR</button>
+    </section>
+
+    <script src="./js/codigo.js"></script>
+</body>
+</html>
