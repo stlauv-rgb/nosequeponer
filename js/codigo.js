@@ -15,14 +15,14 @@ const personajes = [
 
 const reglasCombate = {
     "CURIOSIDAD": ["FALSIFICACION", "ARTEFACTO MAGICO", "VENGANZA", "ENTRENAMIENTO"],
-    "ETERNO RETORNO": ["CURIOSIDAD", "FALSIFICACION", "ARTEFACTO MAGICO", "VENGANZA"],
-    "INGENIO MECANICO": ["UNIDAD", "PROTECCION", "CURIOSIDAD", "FALSIFICACION"],
-    "FALSIFICACION": ["INGENIO MECANICO", "UNIDAD", "PROTECCION", "CURIOSIDAD"],
-    "ARTEFACTO MAGICO": ["FALSIFICACION", "INGENIO MECANICO", "UNIDAD", "PROTECCION"],
-    "VENGANZA": ["ARTEFACTO MAGICO", "ETERNO RETORNO", "INGENIO MECANICO", "UNIDAD"],
-    "ENTRENAMIENTO": ["VENGANZA", "ARTEFACTO MAGICO", "ETERNO RETORNO", "INGENIO MECANICO"],
-    "UNIDAD": ["ENTRENAMIENTO", "VENGANZA", "ARTEFACTO MAGICO", "ETERNO RETORNO"],
-    "PROTECCION": ["ENTRENAMIENTO", "VENGANZA", "ARTEFACTO MAGICO", "ETERNO RETORNO"],
+    "ETERNO RETORNO": ["ARTEFACTO MAGICO", "VENGANZA", "ENTRENAMIENTO", "UNIDAD"],
+    "INGENIO MECANICO": ["VENGANZA", "ENTRENAMIENTO", "UNIDAD", "PROTECCION"],
+    "FALSIFICACION": ["ENTRENAMIENTO", "UNIDAD", "PROTECCION", "CURIOSIDAD"],
+    "ARTEFACTO MAGICO": ["UNIDAD", "PROTECCION", "CURIOSIDAD", "ETERNO RETORNO"],
+    "VENGANZA": ["PROTECCION", "CURIOSIDAD", "ETERNO RETORNO", "INGENIO MECANICO"],
+    "ENTRENAMIENTO": ["CURIOSIDAD", "ETERNO RETORNO", "INGENIO MECANICO", "FALSIFICACION"],
+    "UNIDAD": ["ETERNO RETORNO", "INGENIO MECANICO", "FALSIFICACION", "ARTEFACTO MAGICO"],
+    "PROTECCION": ["INGENIO MECANICO", "FALSIFICACION", "ARTEFACTO MAGICO", "VENGANZA"],
 };
 
 let personajeSeleccionadoCard = null;
@@ -57,7 +57,6 @@ function iniciarJuego() {
         if (radioInput) {
             radioInput.checked = true;
         }
-
     });
 
     const botonesPoder = document.querySelectorAll('.powers-container button');
@@ -139,9 +138,11 @@ function combate() {
     } else if (reglasCombate[poderJugador] && reglasCombate[poderJugador].includes(poderEnemigo)) {
         resultado = "¡Punto para ti!";
         reducirVida('enemigo');
-    } else {
+    } else if (reglasCombate[poderEnemigo] && reglasCombate[poderEnemigo].includes(poderJugador)) {
         resultado = "¡Punto para el enemigo!";
         reducirVida('jugador');
+    } else {
+        resultado = "¡EMPATE!";
     }
 
     crearMensaje(resultado);
